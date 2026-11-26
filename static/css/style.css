@@ -1,0 +1,248 @@
+/* Színpaletta */
+
+:root {
+    --background: #080f1e;
+    --card-background: #111c2e;
+    --input-background: #0b1424;
+    --primary: #2dd4bf;
+    --primary-hover: #14b8a6;
+    --text: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --border: #2b3c52;
+    --input-border: #40536c;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+}
+
+/* Alapbeállítások */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: radial-gradient(
+        ellipse at top,
+        #13263a 0%,
+        var(--background) 60%
+    );
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+a:hover {
+    color: var(--primary-hover);
+}
+
+/* Fejléc */
+
+.header {
+    padding: 22px 40px;
+    background-color: rgba(8, 15, 30, 0.85);
+    border-bottom: 1px solid var(--border);
+}
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--text);
+}
+.logo span {
+    color: var(--primary);
+}
+.logo-icon {
+    font-size: 26px;
+}
+
+/* Fő tartalom */
+
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+}
+
+/* Regisztrációs és bejelentkezési kártya */
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 36px;
+    background-color: var(--card-background);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+.auth-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+.auth-icon {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    background-color: rgba(45, 212, 191, 0.1);
+    border: 1px solid rgba(45, 212, 191, 0.25);
+    border-radius: 18px;
+}
+.auth-heading h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+.auth-heading p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Űrlapok */
+
+.form-group {
+    margin-bottom: 22px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.form-input {
+    width: 100%;
+    padding: 14px 15px;
+    background-color: var(--input-background);
+    border: 1px solid var(--input-border);
+    border-radius: 9px;
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s,box-shadow 0.2s;
+}
+.form-input::placeholder {
+    color: var(--text-secondary);
+}
+.form-input:hover {
+    border-color: var(--text-secondary);
+}
+.form-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.12);
+}
+
+/* Gombok */
+
+.btn {
+    display: inline-block;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+.btn-primary {
+    width: 100%;
+
+    background-color: var(--primary);
+    color: #08201f;
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-1px);
+}
+.btn-primary:active {
+    transform: translateY(0);
+}
+.btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Visszajelzések */
+
+.alert {
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+.alert-success {
+    color: #86efac;
+    background-color: rgba(34, 197, 94, 0.1);
+    border-color: rgba(34, 197, 94, 0.3);
+}
+.alert-error {
+    color: #fca5a5;
+    background-color: rgba(239, 68, 68, 0.1);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+.field-error {
+    color: #fca5a5;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* Kártya lábléce */
+
+.auth-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+/* Weboldal lábléce */
+
+.footer {
+    padding: 22px;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Reszponzív megjelenés */
+
+@media (max-width: 600px) {
+    .header {
+        padding: 18px 20px;
+    }
+    .logo {
+        font-size: 17px;
+    }
+    .main-content {
+        padding: 30px 15px;
+    }
+    .auth-card {
+        padding: 25px;
+    }
+    .auth-heading h1 {
+        font-size: 24px;
+    }
+}

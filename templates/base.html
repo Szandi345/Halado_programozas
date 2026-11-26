@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> {% block title %}AI Password Security{% endblock %}</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <a href="{{ url_for('index') }}" class="logo">
+            <span class="logo-icon">🛡</span>
+            AI Password <span>Security</span>
+        </a>
+    </header>
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer class="footer">
+        <p>AI Password Security &copy; 2026</p>
+        <p>Mesterséges intelligencia és jelszóbiztonság</p>
+    </footer>
+</body>
+</html>
