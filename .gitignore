@@ -1,0 +1,16 @@
+# Virtuális környezet
+venv/
+
+# Python gyorsítótár
+__pycache__/
+*.pyc
+
+# Környezeti változók
+.env
+
+# Helyi adatbázis
+instance/
+*.db
+
+# VS Code beállítások
+.vscode/
