@@ -8,7 +8,6 @@ Regisztráció - AI Password Security
         <div class="auth-icon">🛡</div>
         <h1>Fiók létrehozása</h1>
         <p>A biztonság egy erős jelszóval kezdődik.</p>
-
     </div>
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% for category, message in messages %}
@@ -17,22 +16,16 @@ Regisztráció - AI Password Security
             </div>
         {% endfor %}
     {% endwith %}
+
     <form method="POST">
         {{ form.hidden_tag() }}
         <div class="form-group">
             {{ form.email.label }}
-
-            {{ form.email(
-                class="form-input",
-                placeholder="pelda@email.hu",
-                autocomplete="email"
-            ) }}
-
+            {{ form.email(class="form-input",placeholder="pelda@email.hu",autocomplete="email" ) }}
             {% for error in form.email.errors %}
                 <p class="field-error">{{ error }}</p>
             {% endfor %}
         </div>
-
         <div class="form-group">
             {{ form.jelszo.label }}
             {{ form.jelszo(
@@ -44,13 +37,54 @@ Regisztráció - AI Password Security
                 <p class="field-error">{{ error }}</p>
             {% endfor %}
         </div>
+
+        <!-- Ellenőrzési módszerek -->
+        <div class="form-group">
+            <label>Ellenőrzési módszerek</label>
+            <div class="method-options">
+                <label class="method-option">
+                    {{ form.manualis(class="method-checkbox") }}
+                    <span>
+                        <strong>Manuális ellenőrzés</strong>
+                        <small>Szabályalapú jelszóértékelés</small>
+                    </span>
+                </label>
+                <label class="method-option method-disabled">
+                    {{ form.ai(class="method-checkbox", disabled=True) }}
+                    <span>
+                        <strong>AI-alapú ellenőrzés</strong>
+                        <small>Hamarosan elérhető</small>
+                    </span>
+                </label>
+            </div>
+            <p id="method-error" class="field-error" hidden>
+                Válassz legalább egy ellenőrzési módszert!
+            </p>
+        </div>
+        
+        <!-- ÚJ: Jelszóerősség-jelző -->
+        <div class="password-strength" id="password-strength" hidden>
+            <div class="strength-header">
+                <span id="strength-text"></span>
+                <span id="strength-score"></span>
+            </div>
+            <div class="strength-track">
+                <div id="strength-bar"></div>
+            </div>
+            <ul id="password-suggestions"></ul>
+        </div>
         {{ form.submit(class="btn btn-primary") }}
     </form>
     <div class="auth-footer">
         <p>
             Már van fiókod?
-            <a href="{{ url_for('auth.login') }}"> Bejelentkezés</a>
+            <a href="{{ url_for('auth.login') }}">Bejelentkezés</a>
         </p>
     </div>
 </div>
+
+<!-- ÚJ: JavaScript csatolása -->
+<script src="{{ url_for('static', filename='js/password_check.js') }}"
+        defer></script>
+
 {% endblock %}

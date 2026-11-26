@@ -4,6 +4,7 @@ from flask_login import LoginManager, login_required, current_user
 from dotenv import load_dotenv
 from database import db, Felhasznalo
 from auth import auth, KijelentkezesiUrlap
+from password_routes import password_routes
 
 load_dotenv()
 app = Flask(__name__)
@@ -35,6 +36,7 @@ def load_user(user_id):
 
 # Autentikációs útvonalak
 app.register_blueprint(auth)
+app.register_blueprint(password_routes)
 
 # Adatbázistáblák létrehozása
 with app.app_context():

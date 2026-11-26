@@ -8,13 +8,13 @@ def manualis_ellenorzes(jelszo):
     hossz = len(jelszo)
     if hossz >= 8:
         pontszam += 1
-    if hossz >= 12:
+    if hossz >= 10:
         pontszam += 1
-    if hossz >= 15:
+    if hossz >= 12:
         pontszam += 1
     else:
         javaslatok.append(
-            "Használj legalább 15 karaktert!"
+            "Használj legalább 12 karaktert!"
         )
 
     # Kisbetű ellenőrzése

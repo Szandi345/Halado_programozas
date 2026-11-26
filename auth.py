@@ -1,12 +1,14 @@
 from flask import Blueprint, render_template, flash
 from flask import redirect, url_for
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, SubmitField
+from wtforms import StringField, PasswordField, SubmitField, BooleanField
 from wtforms.validators import DataRequired, Email, Length
 from sqlalchemy.exc import IntegrityError
 from database import db, Felhasznalo
-from flask_login import (login_user, logout_user, login_required,current_user)
+from flask_login import (login_user,logout_user,login_required,current_user)
 auth = Blueprint("auth", __name__)
+
+# Regisztrációs űrlap
 
 class RegisztraciosUrlap(FlaskForm):
     email = StringField(
@@ -22,29 +24,51 @@ class RegisztraciosUrlap(FlaskForm):
         validators=[
             DataRequired(message="A jelszó megadása kötelező!"),
             Length(
-                min=15,
+                min=8,
                 max=128,
-                message="A jelszó 15-128 karakter hosszú legyen!"
+                message="A jelszó 8-128 karakter hosszú legyen!"
             )
         ]
     )
+    manualis = BooleanField(
+        "Manuális ellenőrzés",
+        default=True
+    )
+    ai = BooleanField(
+        "AI-alapú ellenőrzés",
+        default=False
+    )
     submit = SubmitField("Regisztráció")
+
+# Bejelentkezési űrlap
 
 class BejelentkezesiUrlap(FlaskForm):
     email = StringField(
         "E-mail-cím",
-        validators=[ DataRequired(message="Az e-mail-cím megadása kötelező!"),Email(message="Érvénytelen e-mail-cím!"),Length(max=255)]
+        validators=[
+            DataRequired(message="Az e-mail-cím megadása kötelező!"),
+            Email(message="Érvénytelen e-mail-cím!"),
+            Length(max=255)
+        ]
     )
-    jelszo = PasswordField( "Jelszó",validators=[DataRequired(message="A jelszó megadása kötelező!"),Length(max=128)]
+    jelszo = PasswordField(
+        "Jelszó",
+        validators=[
+            DataRequired(message="A jelszó megadása kötelező!"),
+            Length(max=128)
+        ]
     )
     submit = SubmitField("Bejelentkezés")
 
+# Kijelentkezési űrlap
 class KijelentkezesiUrlap(FlaskForm):
     submit = SubmitField("Kijelentkezés")
 
-
+# Regisztráció
 @auth.route("/register", methods=["GET", "POST"])
 def register():
+
+    # Bejelentkezett felhasználó átirányítása
     if current_user.is_authenticated:
         return redirect(url_for("home"))
     form = RegisztraciosUrlap()
@@ -52,13 +76,37 @@ def register():
         email = form.email.data.strip().lower()
         jelszo = form.jelszo.data
 
+        # AI-ellenőrzés még nem elérhető
+        if form.ai.data:
+            flash(
+                "Az AI-alapú ellenőrzés még nem elérhető!",
+                "error"
+            )
+            return render_template(
+                "register.html",
+                form=form
+            )
+
+        # Legalább egy működő módszer kiválasztása
+        if not form.manualis.data:
+            flash(
+                "Válassz legalább egy ellenőrzési módszert!",
+                "error"
+            )
+            return render_template(
+                "register.html",
+                form=form
+            )
+
         # Ellenőrizzük, hogy létezik-e már a felhasználó
         letezo_felhasznalo = Felhasznalo.query.filter_by(
             email=email
         ).first()
         if letezo_felhasznalo:
-            flash("Ez az e-mail-cím már regisztrálva van!", "error")
-
+            flash(
+                "Ez az e-mail-cím már regisztrálva van!",
+                "error"
+            )
             return render_template(
                 "register.html",
                 form=form
@@ -76,15 +124,21 @@ def register():
             db.session.commit()
         except IntegrityError:
             db.session.rollback()
-            flash("A regisztráció nem sikerült!", "error")
+            flash(
+                "A regisztráció nem sikerült!",
+                "error"
+            )
             return render_template(
                 "register.html",
                 form=form
             )
+
+        # Sikeres regisztráció
         flash("Sikeres regisztráció!", "success")
         return redirect(url_for("auth.login"))
     return render_template("register.html", form=form)
 
+# Bejelentkezés
 @auth.route("/login", methods=["GET", "POST"])
 def login():
 
@@ -104,10 +158,18 @@ def login():
         # E-mail és jelszó ellenőrzése
         if felhasznalo and felhasznalo.jelszo_ellenorzese(jelszo):
             login_user(felhasznalo)
-            flash("Sikeres bejelentkezés!", "success")
+            flash(
+                "Sikeres bejelentkezés!",
+                "success"
+            )
             return redirect(url_for("home"))
-        flash("Hibás e-mail-cím vagy jelszó!", "error")
+        flash(
+            "Hibás e-mail-cím vagy jelszó!",
+            "error"
+        )
     return render_template("login.html", form=form)
+
+# Kijelentkezés
 
 @auth.route("/logout", methods=["POST"])
 @login_required
@@ -116,5 +178,8 @@ def logout():
     if not form.validate_on_submit():
         return "Érvénytelen kérés!", 400
     logout_user()
-    flash("Sikeres kijelentkezés!", "success")
+    flash(
+        "Sikeres kijelentkezés!",
+        "success"
+    )
     return redirect(url_for("auth.login"))
