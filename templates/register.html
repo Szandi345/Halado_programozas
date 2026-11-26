@@ -47,7 +47,10 @@ Regisztráció - AI Password Security
         {{ form.submit(class="btn btn-primary") }}
     </form>
     <div class="auth-footer">
-        <p>🔒 Biztonságos jelszótárolás</p>
+        <p>
+            Már van fiókod?
+            <a href="{{ url_for('auth.login') }}"> Bejelentkezés</a>
+        </p>
     </div>
 </div>
 {% endblock %}

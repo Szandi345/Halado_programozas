@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}
+Főoldal - AI Password Security
+{% endblock %}
+{% block content %}
+
+<div class="auth-card">
+    <div class="auth-heading">
+        <div class="auth-icon">🛡</div>
+        <h1>Üdvözlünk!</h1>
+        <p>{{ current_user.email }}</p>
+    </div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+    <p>
+        Az AI Password Security rendszer segítségével
+        ellenőrizheted jelszavaid biztonságát,
+        valamint erős jelszavakat generálhatsz.
+    </p>
+    <div class="auth-footer">
+        <form method="POST" action="{{ url_for('auth.logout') }}">
+            {{ form.hidden_tag() }}
+            {{ form.submit(class="btn btn-primary") }}
+        </form>
+    </div>
+</div>
+
+{% endblock %}

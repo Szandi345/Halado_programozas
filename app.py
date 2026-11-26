@@ -1,8 +1,9 @@
 import os
-from flask import Flask, redirect, url_for
+from flask import Flask, redirect, url_for, render_template
+from flask_login import LoginManager, login_required, current_user
 from dotenv import load_dotenv
 from database import db, Felhasznalo
-from auth import auth
+from auth import auth, KijelentkezesiUrlap
 
 load_dotenv()
 app = Flask(__name__)
@@ -17,16 +18,41 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 # Adatbázis inicializálása
 db.init_app(app)
 
-# Autentikációs útvonalak regisztrálása
+# Flask-Login inicializálása
+login_manager = LoginManager()
+login_manager.init_app(app)
+login_manager.login_view = "auth.login"
+login_manager.login_message = "Először jelentkezz be!"
+login_manager.login_message_category = "error"
+
+# Bejelentkezett felhasználó betöltése
+@login_manager.user_loader
+def load_user(user_id):
+    try:
+        return db.session.get(Felhasznalo, int(user_id))
+    except (ValueError, TypeError):
+        return None
+
+# Autentikációs útvonalak
 app.register_blueprint(auth)
 
 # Adatbázistáblák létrehozása
 with app.app_context():
     db.create_all()
 
+# Kezdőoldal
 @app.route("/")
 def index():
-    return redirect(url_for("auth.register"))
+    if current_user.is_authenticated:
+        return redirect(url_for("home"))
 
+    return redirect(url_for("auth.login"))
+
+# Védett főoldal
+@app.route("/home")
+@login_required
+def home():
+    form = KijelentkezesiUrlap()
+    return render_template("home.html", form=form)
 if __name__ == "__main__":
     app.run(debug=True)

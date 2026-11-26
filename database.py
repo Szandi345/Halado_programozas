@@ -1,10 +1,11 @@
 from flask_sqlalchemy import SQLAlchemy
 from datetime import datetime, timezone
 from werkzeug.security import generate_password_hash, check_password_hash
+from flask_login import UserMixin
 
 db = SQLAlchemy()
 
-class Felhasznalo(db.Model):
+class Felhasznalo(UserMixin, db.Model):
     __tablename__ = "felhasznalok"
 
     id = db.Column(db.Integer, primary_key=True)
