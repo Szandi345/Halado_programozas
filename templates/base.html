@@ -13,6 +13,40 @@
             <span class="logo-icon">🛡</span>
             AI Password <span>Security</span>
         </a>
+        {% if current_user.is_authenticated %}
+            <nav class="navbar">
+                <a href="{{ url_for('home') }}" class="nav-link">
+                    Főoldal
+                </a>
+                <span class="nav-link nav-disabled">
+                    Manuális ellenőrzés
+                </span>
+                <span class="nav-link nav-disabled">
+                    AI-ellenőrzés
+                </span>
+                <span class="nav-link nav-disabled">
+                    Jelszógenerátor
+                </span>
+                <span class="nav-link nav-disabled">
+                    Összehasonlítás
+                </span>
+                <span class="nav-link nav-disabled">
+                    Adatbázisok
+                </span>
+                <span class="nav-link nav-disabled">
+                    Statisztika
+                </span>
+                <span class="nav-link nav-disabled">
+                    Profil
+                </span>
+            </nav>
+            <form method="POST" action="{{ url_for('auth.logout') }}" class="logout-form">
+                {{ form.hidden_tag() }}
+                <button type="submit" class="btn-logout">
+                    Kijelentkezés
+                </button>
+            </form>
+        {% endif %}
     </header>
     <main class="main-content">
         {% block content %}

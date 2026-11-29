@@ -4,12 +4,7 @@ Főoldal - AI Password Security
 {% endblock %}
 {% block content %}
 
-<div class="auth-card">
-    <div class="auth-heading">
-        <div class="auth-icon">🛡</div>
-        <h1>Üdvözlünk!</h1>
-        <p>{{ current_user.email }}</p>
-    </div>
+<div class="dashboard">
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% for category, message in messages %}
             <div class="alert alert-{{ category }}">
@@ -17,17 +12,62 @@ Főoldal - AI Password Security
             </div>
         {% endfor %}
     {% endwith %}
-    <p>
-        Az AI Password Security rendszer segítségével
-        ellenőrizheted jelszavaid biztonságát,
-        valamint erős jelszavakat generálhatsz.
-    </p>
-    <div class="auth-footer">
-        <form method="POST" action="{{ url_for('auth.logout') }}">
-            {{ form.hidden_tag() }}
-            {{ form.submit(class="btn btn-primary") }}
-        </form>
+    <section class="dashboard-hero">
+        <span class="hero-label">
+            AI PASSWORD SECURITY SYSTEM
+        </span>
+        <h1>Üdvözlünk a rendszerben!</h1>
+        <p class="dashboard-email">
+            {{ current_user.email }}
+        </p>
+        <p>
+            Alkalmazásunk segítségével ellenőrizheted jelszavaid biztonságát manuális és mesterséges intelligencián alapuló módszerekkel, valamint erős jelszavakat generálhatsz.
+        </p>
+    </section>
+    <h2 class="section-title">Elérhető funkciók</h2>
+    <div class="feature-grid">
+        <article class="feature-card">
+            <div class="feature-icon">🛡</div>
+            <h3>Manuális ellenőrzés</h3>
+            <p>
+                Jelszavak értékelése hosszúság, karakterösszetétel és gyakori minták alapján.
+            </p>
+        </article>
+        <article class="feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>AI-alapú ellenőrzés</h3>
+            <p>
+                Jelszavak biztonságának vizsgálata gépi tanulási modell segítségével.
+            </p>
+        </article>
+        <article class="feature-card">
+            <div class="feature-icon">🔑</div>
+            <h3>Jelszógenerátor</h3>
+            <p>
+                Erős és véletlenszerű jelszavak létrehozása biztonságos algoritmussal.
+            </p>
+        </article>
+        <article class="feature-card">
+            <div class="feature-icon">⚖</div>
+            <h3>Összehasonlítás</h3>
+            <p>
+                A manuális és az AI-alapú ellenőrzési eredmények összevetése.
+            </p>
+        </article>
+        <article class="feature-card">
+            <div class="feature-icon">🗄</div>
+            <h3>Adatbázisok</h3>
+            <p>
+                A tiltott jelszavakhoz tartozó adatok és az AI tanítóadatainak megtekintése.
+            </p>
+        </article>
+        <article class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>Statisztika</h3>
+            <p>
+                A jelszóellenőrzések eredményeinek statisztikai és grafikus megjelenítése.
+            </p>
+        </article>
     </div>
 </div>
-
 {% endblock %}

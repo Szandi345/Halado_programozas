@@ -384,3 +384,148 @@ a:hover {
     margin-top: 8px;
     font-size: 13px;
 }
+
+/*  Navigációs menü */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.navbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.nav-link {
+    color: #94a3b8;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+.nav-link:hover {
+    color: #2dd4bf;
+}
+.nav-disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+.nav-disabled:hover {
+    color: #94a3b8;
+}
+.logout-form {
+    margin: 0;
+}
+.btn-logout {
+    background: transparent;
+    border: 1px solid #ef4444;
+    color: #ef4444;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-logout:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+/*  Főoldal */
+
+.dashboard {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+.dashboard-hero {
+    background: linear-gradient(135deg,#111c2e,#142b38);
+    border: 1px solid #2b3c52;
+    border-radius: 16px;
+    padding: 40px;
+    margin-bottom: 35px;
+}
+.hero-label {
+    color: #2dd4bf;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+.dashboard-hero h1 {
+    font-size: 36px;
+    margin: 15px 0;
+    color: #f1f5f9;
+}
+.dashboard-hero p {
+    color: #94a3b8;
+    line-height: 1.8;
+    max-width: 750px;
+}
+.dashboard-hero .dashboard-email {
+    color: #2dd4bf;
+    margin-bottom: 15px;
+}
+.section-title {
+    margin-bottom: 20px;
+    font-size: 24px;
+    color: #f1f5f9;
+}
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+.feature-card {
+    background: #111c2e;
+    border: 1px solid #2b3c52;
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.2s;
+}
+.feature-card:hover {
+    border-color: #2dd4bf;
+    transform: translateY(-3px);
+}
+.feature-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+.feature-card h3 {
+    color: #f1f5f9;
+    margin-bottom: 12px;
+}
+.feature-card p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Reszponzív megjelenés */
+
+@media (max-width: 1000px) {
+    .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .navbar {
+        width: 100%;
+    }
+}
+@media (max-width: 600px) {
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+    .dashboard-hero {
+        padding: 25px;
+    }
+    .dashboard-hero h1 {
+        font-size: 26px;
+    }
+    .dashboard {
+        padding: 15px;
+    }
+    .navbar {
+        gap: 12px;
+    }
+}
