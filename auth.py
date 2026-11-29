@@ -6,6 +6,7 @@ from wtforms.validators import DataRequired, Email, Length
 from sqlalchemy.exc import IntegrityError
 from database import db, Felhasznalo
 from flask_login import (login_user,logout_user,login_required,current_user)
+from manual_check import manualis_ellenorzes
 auth = Blueprint("auth", __name__)
 
 # Regisztrációs űrlap
@@ -97,6 +98,15 @@ def register():
                 "register.html",
                 form=form
             )
+        # Manuális jelszóerősség-ellenőrzés
+        if form.manualis.data:
+            eredmeny = manualis_ellenorzes(jelszo)
+            if eredmeny["erosseg"] not in ("Közepes", "Erős"):
+                flash(
+                    "A regisztrációhoz legalább közepes erősségű jelszó szükséges!",
+                    "error"
+                )
+                return render_template("register.html", form=form)
 
         # Ellenőrizzük, hogy létezik-e már a felhasználó
         letezo_felhasznalo = Felhasznalo.query.filter_by(
