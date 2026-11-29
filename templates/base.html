@@ -24,9 +24,9 @@
                 <span class="nav-link nav-disabled">
                     AI-ellenőrzés
                 </span>
-                <span class="nav-link nav-disabled">
+                <a href="{{ url_for('password_generator_page') }}" class="nav-link">
                     Jelszógenerátor
-                </span>
+                </a>
                 <span class="nav-link nav-disabled">
                     Összehasonlítás
                 </span>
@@ -36,9 +36,9 @@
                 <span class="nav-link nav-disabled">
                     Statisztika
                 </span>
-                <span class="nav-link nav-disabled">
+                <a href="{{ url_for('auth.profile') }}" class="nav-link">
                     Profil
-                </span>
+                </a>
             </nav>
             <form method="POST" action="{{ url_for('auth.logout') }}" class="logout-form">
                 {{ form.hidden_tag() }}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}
+Profil - AI Password Security
+{% endblock %}
+{% block content %}
+
+<div class="profile-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <!-- Felhasználói adatok -->
+    <section class="profile-card">
+        <div class="profile-heading">
+            <div class="profile-avatar">👤</div>
+            <div>
+                <h1>Felhasználói profil</h1>
+                <p>Fiókadatok és biztonsági beállítások</p>
+            </div>
+        </div>
+        <div class="profile-info">
+            <div class="profile-info-item">
+                <span>E-mail-cím</span>
+                <strong>{{ current_user.email }}</strong>
+            </div>
+            <div class="profile-info-item">
+                <span>Regisztráció dátuma</span>
+                <strong>
+                    {{ current_user.regisztracio_datuma.strftime(
+                        '%Y.%m.%d.'
+                    ) }}
+                </strong>
+            </div>
+            <div class="profile-info-item">
+                <span>Felhasználói szerepkör</span>
+                <strong>
+                    {% if current_user.szerepkor == "admin" %}
+                        Adminisztrátor
+                    {% else %}
+                        Felhasználó
+                    {% endif %}
+                </strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jelszó módosítása -->
+    <section class="profile-card">
+        <h2>🔒 Jelszó módosítása</h2>
+        <p class="profile-description">
+            A fiókod biztonsága érdekében használj erős és egyedi jelszót!
+        </p>
+        <form method="POST" action="{{ url_for('auth.profile') }}">
+            {{ profil_form.hidden_tag() }}
+
+            <!-- Jelenlegi jelszó -->
+            <div class="form-group">
+                {{ profil_form.jelenlegi_jelszo.label }}
+                <div class="password-input-wrapper">
+                    {{ profil_form.jelenlegi_jelszo(
+                        class="form-input",
+                        autocomplete="current-password"
+                    ) }}
+                    <button type="button" class="password-toggle profile-toggle" data-target="jelenlegi_jelszo" aria-label="Jelszó megjelenítése">
+                        mutat
+                    </button>
+                </div>
+                {% for error in profil_form.jelenlegi_jelszo.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <!-- Új jelszó -->
+            <div class="form-group">
+                {{ profil_form.uj_jelszo.label }}
+                <div class="password-input-wrapper">
+                    {{ profil_form.uj_jelszo(
+                        class="form-input",
+                        autocomplete="new-password"
+                    ) }}
+                    <button type="button" class="password-toggle profile-toggle" data-target="uj_jelszo" aria-label="Jelszó megjelenítése">
+                        mutat
+                    </button>
+                </div>
+                {% for error in profil_form.uj_jelszo.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+
+            <!-- Jelszóerősség-jelző -->
+            <div class="password-strength"
+                 id="password-strength"
+                 aria-live="polite"
+                 hidden>
+                <div class="strength-header">
+                    <span id="strength-text"></span>
+                    <span id="strength-score"></span>
+                </div>
+                <div class="strength-track">
+                    <div id="strength-bar"></div>
+                </div>
+                <ul id="password-suggestions"></ul>
+            </div>
+
+            <!-- Új jelszó megerősítése -->
+            <div class="form-group">
+                {{ profil_form.uj_jelszo_megerositese.label }}
+                <div class="password-input-wrapper">
+                    {{ profil_form.uj_jelszo_megerositese(
+                        class="form-input",
+                        autocomplete="new-password"
+                    ) }}
+                    <button type="button" class="password-toggle profile-toggle" data-target="uj_jelszo_megerositese" aria-label="Jelszó megjelenítése">
+                        mutat
+                    </button>
+                </div>
+                {% for error in profil_form.uj_jelszo_megerositese.errors %}
+                    <p class="field-error">{{ error }}</p>
+                {% endfor %}
+            </div>
+            {{ profil_form.submit(class="btn btn-primary") }}
+        </form>
+    </section>
+</div>
+<script src="{{ url_for('static', filename='js/manual_check.js') }}" defer></script>
+{% endblock %}

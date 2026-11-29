@@ -1,4 +1,4 @@
-const passwordInput = document.getElementById("jelszo");
+const passwordInput = document.getElementById("jelszo") || document.getElementById("uj_jelszo");
 const strengthContainer = document.getElementById("password-strength");
 const strengthBar = document.getElementById("strength-bar");
 const strengthText = document.getElementById("strength-text");
@@ -9,15 +9,17 @@ let timer;
 let controller;
 
 // Jelszó megjelenítése és elrejtése
-togglePassword.addEventListener("click", function () {
-    if (passwordInput.type === "password") {
-        passwordInput.type = "text";
-        togglePassword.textContent = "Elrejt";
-    } else {
-        passwordInput.type = "password";
-        togglePassword.textContent = "Mutat";
-    }
-});
+if (togglePassword) {
+    togglePassword.addEventListener("click", function () {
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            togglePassword.textContent = "Elrejt";
+        } else {
+            passwordInput.type = "password";
+            togglePassword.textContent = "Mutat";
+        }
+    });
+}
 
 // Dinamikus jelszóellenőrzés
 passwordInput.addEventListener("input", function () {
@@ -95,3 +97,25 @@ async function ellenorzes(jelszo) {
         suggestions.replaceChildren();
     }
 }
+
+// Profiloldali jelszavak megjelenítése és elrejtése
+
+document.querySelectorAll(".profile-toggle").forEach(function (button) {
+    button.addEventListener("click", function () {
+        const input = document.getElementById(
+            button.dataset.target
+        );
+        if (input.type === "password") {
+            input.type = "text";
+            button.textContent = "elrejt";
+            button.setAttribute(
+                "aria-label",
+                "Jelszó elrejtése"
+            );
+        } else {
+            input.type = "password";
+            button.textContent = "mutat";
+            button.setAttribute("aria-label","Jelszó megjelenítése");
+        }
+    });
+});

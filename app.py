@@ -66,5 +66,15 @@ def manual_check_page():
         "manual_check.html",
         form=form
     )
+@app.route("/password-generator")
+@login_required
+def password_generator_page():
+
+    form = KijelentkezesiUrlap()
+
+    return render_template(
+        "password_generator.html",
+        form=form
+    )
 if __name__ == "__main__":
     app.run(debug=True)
