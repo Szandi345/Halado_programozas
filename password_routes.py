@@ -26,26 +26,31 @@ def generate_password():
     adatok = request.get_json(silent=True)
     if not isinstance(adatok, dict):
         return jsonify({"error": "Érvénytelen kérés!"}), 400
-
     manualis = adatok.get("manualis", False)
     ai = adatok.get("ai", False)
+    hossz = adatok.get("hossz", 20)
 
+    # Jelszóhossz ellenőrzése
+    if type(hossz) is not int or not 15 <= hossz <= 128:
+        return jsonify({
+            "error": "A jelszó hossza 15 és 128 között lehet!"
+        }), 400
+
+    # Ellenőrzési módszerek vizsgálata
     if ai is not False:
         return jsonify({
             "error": "Az AI-ellenőrzés még nem elérhető!"
         }), 400
-
     if manualis is not True:
         return jsonify({
             "error": "Válassz ellenőrzési módszert!"
         }), 400
-
     try:
-        jelszo = jelszo_generalas()
-        valasz = jsonify({"jelszo": jelszo})
+        jelszo = jelszo_generalas(hossz)
+        eredmeny = manualis_ellenorzes(jelszo)
+        valasz = jsonify({"jelszo": jelszo,"eredmeny": eredmeny})
         valasz.headers["Cache-Control"] = "no-store"
         return valasz
-
     except RuntimeError:
         return jsonify({
             "error": "Nem sikerült jelszót generálni!"

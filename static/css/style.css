@@ -529,3 +529,31 @@ a:hover {
         gap: 12px;
     }
 }
+
+/* Önálló jelszóellenőrző oldal */
+
+.checker-card {
+    max-width: 600px;
+    width: 100%;
+}
+.security-note {
+    margin-top: 25px;
+    padding: 15px;
+    background: #0b1424;
+    border: 1px solid #2b3c52;
+    border-radius: 8px;
+    color: #94a3b8;
+    font-size: 13px;
+    line-height: 1.6;
+}
+.checker-card .auth-heading h1 {
+    font-size: 26px;
+}
+.feature-link {
+    text-decoration: none;
+    display: block;
+}
+.feature-link:focus-visible {
+    outline: 2px solid #2dd4bf;
+    outline-offset: 4px;
+}

@@ -56,5 +56,15 @@ def index():
 def home():
     form = KijelentkezesiUrlap()
     return render_template("home.html", form=form)
+@app.route("/manual-check")
+@login_required
+def manual_check_page():
+
+    form = KijelentkezesiUrlap()
+
+    return render_template(
+        "manual_check.html",
+        form=form
+    )
 if __name__ == "__main__":
     app.run(debug=True)

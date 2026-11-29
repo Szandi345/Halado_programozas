@@ -4,8 +4,8 @@ from manual_check import manualis_ellenorzes
 
 def jelszo_generalas(hossz=20):
 
-    if not isinstance(hossz, int) or not 15 <= hossz <= 128:
-        raise ValueError("A jelszó hossza 15 és 128 között lehet!")
+    if not isinstance(hossz, int) or not 12 <= hossz <= 128:
+        raise ValueError("A jelszó hossza 12 és 128 között lehet!")
 
     kisbetuk = string.ascii_lowercase
     nagybetuk = string.ascii_uppercase
