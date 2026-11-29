@@ -338,3 +338,49 @@ a:hover {
 .method-disabled:hover {
     border-color: var(--input-border);
 }
+
+/* Jelszómező és megjelenítés */
+
+.password-input-wrapper {
+    position: relative;
+}
+.password-input-wrapper .form-input {
+    padding-right: 80px;
+}
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: #2dd4bf;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* Jelszógeneráló gomb */
+
+.btn-generate {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #2dd4bf;
+    border-radius: 8px;
+    color: #2dd4bf;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+.btn-generate:hover:not(:disabled) {
+    background: rgba(45, 212, 191, 0.1);
+}
+.btn-generate:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+#generator-message {
+    margin-top: 8px;
+    font-size: 13px;
+}

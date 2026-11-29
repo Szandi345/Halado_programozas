@@ -21,21 +21,41 @@ Regisztráció - AI Password Security
         {{ form.hidden_tag() }}
         <div class="form-group">
             {{ form.email.label }}
-            {{ form.email(class="form-input",placeholder="pelda@email.hu",autocomplete="email" ) }}
+
+            {{ form.email(
+                class="form-input",
+                placeholder="pelda@email.hu",
+                autocomplete="email"
+            ) }}
+
             {% for error in form.email.errors %}
                 <p class="field-error">{{ error }}</p>
             {% endfor %}
         </div>
         <div class="form-group">
             {{ form.jelszo.label }}
-            {{ form.jelszo(
-                class="form-input",
-                placeholder="Add meg a jelszavad",
-                autocomplete="new-password"
-            ) }}
+
+            <div class="password-input-wrapper">
+                {{ form.jelszo(
+                    class="form-input",
+                    placeholder="Add meg a jelszavad",
+                    autocomplete="new-password"
+                ) }}
+
+                <button type="button" id="toggle-password" class="password-toggle">
+                    Mutat
+                </button>
+            </div>
+
             {% for error in form.jelszo.errors %}
                 <p class="field-error">{{ error }}</p>
             {% endfor %}
+
+            <button type="button" id="generate-password" class="btn-generate">
+                Erős jelszó generálása
+            </button>
+
+            <p id="generator-message" hidden></p>
         </div>
 
         <!-- Ellenőrzési módszerek -->

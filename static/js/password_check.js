@@ -8,7 +8,10 @@ const manualCheckbox = document.getElementById("manualis");
 const aiCheckbox = document.getElementById("ai");
 const submitButton = document.getElementById("submit");
 const methodError = document.getElementById("method-error");
-
+const generateButton = document.getElementById("generate-password");
+const togglePassword = document.getElementById("toggle-password");
+const generatorMessage = document.getElementById("generator-message");
+let generalasFolyamatban = false;
 let timer;
 let controller;
 
@@ -94,20 +97,17 @@ function modszerekEllenorzese() {
         manualCheckbox.checked ||
         (!aiCheckbox.disabled && aiCheckbox.checked);
     submitButton.disabled = !kivalasztva;
+    generateButton.disabled =
+        !kivalasztva || generalasFolyamatban;
     methodError.hidden = kivalasztva;
-
-    // Korábbi ellenőrzés megszakítása
     clearTimeout(timer);
     if (controller) {
         controller.abort();
     }
     strengthContainer.hidden = true;
-
-    // Manuális ellenőrzés frissítése
     if (manualCheckbox.checked && passwordInput.value.length > 0) {
         ellenorzes(passwordInput.value);
     }
-
 }
 manualCheckbox.addEventListener(
     "change",
@@ -120,3 +120,75 @@ aiCheckbox.addEventListener(
 
 // Kezdeti állapot beállítása
 modszerekEllenorzese();
+
+//Jelszó megjelenítése és elrejtése
+togglePassword.addEventListener("click", function () {
+
+    if (passwordInput.type === "password") {
+        passwordInput.type = "text";
+        togglePassword.textContent = "Elrejt";
+    } else {
+        passwordInput.type = "password";
+        togglePassword.textContent = "Mutat";
+    }
+
+});
+
+//Jelszógeneráló gomb működése
+generateButton.addEventListener("click", async function () {
+    generalasFolyamatban = true;
+    generateButton.disabled = true;
+    generatorMessage.hidden = true;
+    const eredetiJelszo = passwordInput.value;
+    const manualis = manualCheckbox.checked;
+    const ai = aiCheckbox.checked;
+
+    try {
+        const response = await fetch("/api/generate-password", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({manualis: manualis, ai: ai
+            })
+        });
+        const adatok = await response.json();
+
+        if (!response.ok) {
+            throw new Error(adatok.error || "Sikertelen generálás!");
+        }
+
+        // Ne írjuk felül az időközben módosított jelszót
+        if (
+            passwordInput.value !== eredetiJelszo ||
+            manualCheckbox.checked !== manualis ||
+            aiCheckbox.checked !== ai
+        ) {
+            return;
+        }
+
+        // Generált jelszó beillesztése
+        passwordInput.value = adatok.jelszo;
+
+        // Dinamikus erősségjelző frissítése
+        passwordInput.dispatchEvent(new Event("input"));
+        generatorMessage.hidden = false;
+        generatorMessage.textContent = "Sikeres jelszógenerálás!";
+        generatorMessage.style.color = "#22c55e";
+    } catch (error) {
+        generatorMessage.hidden = false;
+        generatorMessage.textContent = "Nem sikerült jelszót generálni!";
+        generatorMessage.style.color = "#ef4444";
+
+    } finally {
+        generalasFolyamatban = false;
+        generateButton.disabled =
+            !manualCheckbox.checked &&
+            (aiCheckbox.disabled || !aiCheckbox.checked);
+    }
+});
+
+passwordInput.addEventListener("input", function () {
+    generatorMessage.hidden = true;
+});
