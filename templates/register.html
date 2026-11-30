@@ -69,11 +69,11 @@ Regisztráció - AI Password Security
                         <small>Szabályalapú jelszóértékelés</small>
                     </span>
                 </label>
-                <label class="method-option method-disabled">
-                    {{ form.ai(class="method-checkbox", disabled=True) }}
+                <label class="method-option">
+                    {{ form.ai(class="method-checkbox") }}
                     <span>
                         <strong>AI-alapú ellenőrzés</strong>
-                        <small>Hamarosan elérhető</small>
+                        <small>Random Forest modellalapú értékelés</small>
                     </span>
                 </label>
             </div>
@@ -105,6 +105,9 @@ Regisztráció - AI Password Security
 
 <!-- ÚJ: JavaScript csatolása -->
 <script src="{{ url_for('static', filename='js/password_check.js') }}"
+        defer></script>
+
+<script src="{{ url_for('static', filename='js/ai_check.js') }}"
         defer></script>
 
 {% endblock %}

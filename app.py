@@ -5,9 +5,12 @@ from dotenv import load_dotenv
 from database import db, Felhasznalo
 from auth import auth, KijelentkezesiUrlap
 from password_routes import password_routes
+from ai_api import regisztral_ai_api
 
 load_dotenv()
 app = Flask(__name__)
+
+regisztral_ai_api(app)
 
 # Titkos kulcs
 app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
