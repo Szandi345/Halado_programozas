@@ -18,8 +18,7 @@ SZINT_NEVEK = {
 
 def alap_manualis_ellenorzes(jelszo: str) -> dict:
     """
-    Önállóan is működő szabályalapú ellenőrző a 2. csapattag funkcióihoz.
-    Később a csapattárs manual_check.py moduljával könnyen kiváltható/kiegészíthető.
+    Egyszerű, manuális jelszóerősség-ellenőrzés.
     """
     if not isinstance(jelszo, str):
         jelszo = ""

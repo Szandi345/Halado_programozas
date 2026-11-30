@@ -6,6 +6,7 @@ from wtforms.validators import DataRequired, Email, Length, EqualTo
 from sqlalchemy.exc import IntegrityError
 from database import db, Felhasznalo
 from flask_login import (login_user,logout_user,login_required,current_user)
+from integracio import teljes_jelszo_kiertekeles
 from manual_check import manualis_ellenorzes
 auth = Blueprint("auth", __name__)
 
@@ -107,24 +108,27 @@ def register():
 
         # AI-ellenőrzés még nem elérhető
         if form.ai.data:
-            flash(
-                "Az AI-alapú ellenőrzés még nem elérhető!",
-                "error"
-            )
-            return render_template(
-                "register.html",
-                form=form
-            )
+            eredmeny = teljes_jelszo_kiertekeles(jelszo)
+
+            if eredmeny.get("tiltott") or eredmeny.get("szigorubb_szint", 0) < 1:
+                flash(
+                    "A megadott jelszó az AI-ellenőrzés alapján túl gyenge vagy tiltólistás!",
+                    "error",
+                )
+                return render_template(
+                    "register.html",
+                    form=form,
+                )
 
         # Legalább egy működő módszer kiválasztása
-        if not form.manualis.data:
+        if not form.manualis.data and not form.ai.data:
             flash(
                 "Válassz legalább egy ellenőrzési módszert!",
-                "error"
+                "error",
             )
             return render_template(
                 "register.html",
-                form=form
+                form=form,
             )
         # Manuális jelszóerősség-ellenőrzés
         if form.manualis.data:

@@ -1,6 +1,7 @@
 from flask import Blueprint, request, jsonify
 from manual_check import manualis_ellenorzes
 from password_generator import jelszo_generalas
+from integracio import teljes_jelszo_kiertekeles
 password_routes = Blueprint("password_routes", __name__)
 
 @password_routes.route("/api/manual-check", methods=["POST"])
@@ -37,14 +38,10 @@ def generate_password():
         }), 400
 
     # Ellenőrzési módszerek vizsgálata
-    if ai is not False:
-        return jsonify({
-            "error": "Az AI-ellenőrzés még nem elérhető!"
-        }), 400
-    if manualis is not True:
-        return jsonify({
+    if not manualis and not ai:
+         return jsonify({
             "error": "Válassz ellenőrzési módszert!"
-        }), 400
+    }), 400
     try:
         jelszo = jelszo_generalas(hossz)
         eredmeny = manualis_ellenorzes(jelszo)
