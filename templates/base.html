@@ -1,11 +1,23 @@
 <!DOCTYPE html>
 <html lang="hu">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> {% block title %}AI Password Security{% endblock %}</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+        AI Password Security
+        {% endblock %}
+    </title>
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/comparison.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/databases.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/frontend.css') }}">
 </head>
 <body>
     <header class="header">
@@ -14,44 +26,48 @@
             AI Password <span>Security</span>
         </a>
         {% if current_user.is_authenticated %}
+
             <nav class="navbar">
-                <a href="{{ url_for('home') }}" class="nav-link">
-                    Főoldal
-                </a>
-                <a href="{{ url_for('manual_check_page') }}" class="nav-link">
-                    Manuális ellenőrzés
-                </a>
-                <span class="nav-link nav-disabled">
-                    AI-ellenőrzés
-                </span>
-                <a href="{{ url_for('password_generator_page') }}" class="nav-link">
-                    Jelszógenerátor
-                </a>
-                <span class="nav-link nav-disabled">
-                    Összehasonlítás
-                </span>
-                <span class="nav-link nav-disabled">
-                    Adatbázisok
-                </span>
-                <span class="nav-link nav-disabled">
-                    Statisztika
-                </span>
-                <a href="{{ url_for('auth.profile') }}" class="nav-link">
-                    Profil
-                </a>
+                {% set menupontok = [
+                    ("home", "Főoldal"),
+                    ("manual_check_page", "Manuális ellenőrzés"),
+                    ("ai_check_page", "AI-ellenőrzés"),
+                    ("password_generator_page", "Jelszógenerátor"),
+                    ("comparison_routes.comparison_page", "Összehasonlítás"),
+                    ("database_routes.databases_page", "Adatbázisok"),
+                    ("statistics_routes.statistics_page", "Statisztika"),
+                    ("auth.profile", "Profil")
+                ] %}
+                {% for endpoint, nev in menupontok %}
+
+                    <a href="{{ url_for(endpoint) }}"
+                       class="nav-link
+                       {% if request.endpoint == endpoint %}
+                           nav-active
+                       {% endif %}"
+                       {% if request.endpoint == endpoint %}
+                           aria-current="page"
+                       {% endif %}>
+                        {{ nev }}
+                    </a>
+                {% endfor %}
             </nav>
-            <form method="POST" action="{{ url_for('auth.logout') }}" class="logout-form">
+            <form method="POST"
+                  action="{{ url_for('auth.logout') }}"
+                  class="logout-form">
                 {{ form.hidden_tag() }}
                 <button type="submit" class="btn-logout">
                     Kijelentkezés
                 </button>
             </form>
         {% endif %}
+
     </header>
     <main class="main-content">
         {% block content %}
         {% endblock %}
     </main>
+
     <footer class="footer">
         <p>AI Password Security &copy; 2026</p>
         <p>Mesterséges intelligencia és jelszóbiztonság</p>

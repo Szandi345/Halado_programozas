@@ -1,0 +1,119 @@
+/* Aktív navigációs elem */
+.nav-link.nav-active {
+    color: #2dd4bf;
+    font-weight: 600;
+    border-bottom: 2px solid #2dd4bf;
+    padding-bottom: 4px;
+}
+
+/* Rejtett elemek */
+[hidden] {
+    display: none !important;
+}
+
+/* Erősségjelző sávok */
+.strength-track > div {
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    transition: width 0.3s ease,
+                background-color 0.3s ease;
+}
+
+/* AI modellbecslések */
+#ai-probabilities {
+    margin-top: 24px;
+}
+#ai-probabilities h3 {
+    margin-bottom: 16px;
+}
+#ai-probabilities .strength-track {
+    margin-bottom: 16px;
+}
+
+/* Regisztráció */
+.input-hint {
+    margin-top: 8px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+#register-manual-result,
+#register-ai-result {
+    margin-top: 12px;
+    font-size: 13px;
+    color: #94a3b8;
+}
+#register-manual-result:empty,
+#register-ai-result:empty {
+    display: none;
+}
+
+/* Javaslatok */
+#password-suggestions,
+#ai-password-suggestions {
+    padding-left: 20px;
+    margin-top: 16px;
+    line-height: 1.6;
+}
+#ai-suggestions-container {
+    margin-top: 24px;
+}
+
+/* Állapotüzenetek */
+#generator-message,
+#ai-status,
+#comparison-status {
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Generátor */
+#generator-result {
+    margin-top: 24px;
+}
+#manual-result,
+#ai-result {
+    margin-top: 16px;
+}
+.length-slider {
+    width: 100%;
+    accent-color: #2dd4bf;
+}
+.length-header,
+.length-limits {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+.length-limits {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Letiltott gombok */
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mobilnézet */
+@media (max-width: 700px) {
+    .header {
+        padding: 18px;
+    }
+    .navbar {
+        gap: 12px;
+    }
+    .nav-link {
+        font-size: 13px;
+    }
+    .main-content {
+        padding: 20px 12px;
+    }
+    .strength-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}

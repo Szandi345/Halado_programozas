@@ -1,17 +1,24 @@
 import secrets
 import string
-from manual_check import manualis_ellenorzes
+from integracio import teljes_jelszo_kiertekeles
 
-def jelszo_generalas(hossz=20):
+def jelszo_generalas(hossz=20, manualis=True, ai=False):
 
-    if not isinstance(hossz, int) or not 12 <= hossz <= 128:
-        raise ValueError("A jelszó hossza 12 és 128 között lehet!")
+    if type(hossz) is not int or not 15 <= hossz <= 128:
+        raise ValueError(
+            "A jelszó hossza 15 és 128 között lehet!"
+        )
+    if not manualis and not ai:
+        raise ValueError(
+            "Válassz legalább egy ellenőrzési módszert!"
+        )
 
     kisbetuk = string.ascii_lowercase
     nagybetuk = string.ascii_uppercase
     szamok = string.digits
     specialis = "!@#$%&*+-_?"
-    karakterek = kisbetuk + nagybetuk + szamok + specialis
+    karakterek = (kisbetuk + nagybetuk + szamok + specialis)
+
     for _ in range(100):
 
         # Minden karaktertípusból legalább egy
@@ -22,19 +29,31 @@ def jelszo_generalas(hossz=20):
             secrets.choice(specialis)
         ]
 
-        # A fennmaradó karakterek generálása
+        # Fennmaradó karakterek generálása
         for _ in range(hossz - 4):
             jelszo.append(secrets.choice(karakterek))
 
-        # Karakterek véletlenszerű összekeverése
+        # Véletlenszerű összekeverés
         secrets.SystemRandom().shuffle(jelszo)
-
-        # Lista átalakítása szöveggé
         jelszo = "".join(jelszo)
 
-        # Jelszóerősség ellenőrzése
-        eredmeny = manualis_ellenorzes(jelszo)
-        if eredmeny["erosseg"] == "Erős":
+        # Kiválasztott módszerek szerinti ellenőrzés
+        eredmeny = teljes_jelszo_kiertekeles(
+            jelszo,
+            manualis=manualis,
+            ai=ai
+        )
+        if eredmeny["hiba"]:
+            raise RuntimeError(eredmeny["hiba"])
+
+        # Csak erős, nem tiltott jelszó fogadható el
+        if (
+            not eredmeny["tiltott"]
+            and eredmeny["szigorubb_szint"] == 2
+        ):
             return jelszo
 
-    raise RuntimeError("Nem sikerült erős jelszót generálni!")
+    raise RuntimeError(
+        "Nem sikerült a kiválasztott módszerek "
+        "szerint erős jelszót generálni!"
+    )

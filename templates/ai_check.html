@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}
+AI-alapú jelszóellenőrzés - AI Password Security
+{% endblock %}
+{% block content %}
+
+<div class="auth-card checker-card">
+
+    <div class="auth-heading">
+        <div class="auth-icon">🤖</div>
+        <h1>AI-alapú jelszóellenőrzés</h1>
+        <p>
+            Ellenőrizd jelszavad erősségét gépi tanuláson alapuló modellünk segítségével!
+        </p>
+    </div>
+    <div class="form-group">
+        <label for="ai-jelszo">
+            Vizsgálandó jelszó
+        </label>
+        <div class="password-input-wrapper">
+            <input type="password"  id="ai-jelszo" class="form-input" placeholder="Add meg a vizsgálandó jelszót" maxlength="128" autocomplete="new-password" spellcheck="false"  >
+
+            <button
+                type="button"
+                id="ai-toggle-password"
+                class="password-toggle"
+            >
+                Mutat
+            </button>
+        </div>
+    </div>
+    <p id="ai-status" aria-live="polite" hidden></p>
+
+    <!-- AI erősségjelző -->
+    <div class="password-strength" id="ai-password-strength" aria-live="polite" hidden >
+        <div class="strength-header">
+            <span id="ai-strength-text"></span>
+            <span id="ai-strength-score"></span>
+        </div>
+        <div class="strength-track">
+            <div id="ai-strength-bar"></div>
+        </div>
+
+        <!-- Modellbecslések -->
+        <div class="form-group" id="ai-probabilities" hidden>
+
+            <h3>AI-modell becslései</h3>
+            <div class="strength-header">
+                <span>Gyenge</span>
+                <span id="ai-weak-value"></span>
+            </div>
+            <div class="strength-track">
+                <div id="ai-weak-bar"></div>
+            </div>
+            <div class="strength-header">
+                <span>Közepes</span>
+                <span id="ai-medium-value"></span>
+            </div>
+            <div class="strength-track">
+                <div id="ai-medium-bar"></div>
+            </div>
+            <div class="strength-header">
+                <span>Erős</span>
+                <span id="ai-strong-value"></span>
+            </div>
+            <div class="strength-track">
+                <div id="ai-strong-bar"></div>
+            </div>
+        </div>
+
+        <!-- Javítási javaslatok -->
+        <div id="ai-suggestions-container" hidden>
+            <h3>Javítási javaslatok</h3>
+            <ul id="ai-password-suggestions"></ul>
+        </div>
+    </div>
+
+    <div class="security-note">
+        Az AI eredménye becslés, nem garantálja
+        a jelszó biztonságát.
+    </div>
+
+    <div class="security-note">
+        🔒 Az ellenőrzött jelszavakat nem mentjük el az adatbázisban. Teszteléshez használj kitalált jelszavakat!
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/ai_check_page.js') }}?v=2" defer></script>
+
+{% endblock %}

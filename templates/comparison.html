@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}
+Összehasonlítás - AI Password Security
+{% endblock %}
+{% block content %}
+
+<div class="auth-card checker-card comparison-card">
+    <div class="auth-heading">
+        <div class="auth-icon">⚖️</div>
+        <h1>Jelszóellenőrzések összehasonlítása</h1>
+        <p>
+            Hasonlítsd össze a manuális és az AI-alapú jelszóellenőrzés eredményeit!
+        </p>
+    </div>
+    <div class="form-group">
+
+        <label for="comparison-password">
+            Vizsgálandó jelszó
+        </label>
+        <div class="password-input-wrapper">
+            <input type="password" id="comparison-password" class="form-input"  placeholder="Add meg a vizsgálandó jelszót" maxlength="128" autocomplete="new-password"  spellcheck="false" >
+
+            <button type="button"  id="comparison-toggle"  class="password-toggle" >
+                Mutat
+            </button>
+        </div>
+    </div>
+
+    <button type="button" id="comparison-button" class="btn btn-primary" disabled  >
+        Összehasonlítás
+    </button>
+    <p id="comparison-status" aria-live="polite" hidden></p>
+    <div id="comparison-results" hidden>
+        <div class="comparison-grid">
+
+            <!-- Manuális ellenőrzés -->
+            <div class="comparison-panel">
+                <h3>🛡 Manuális ellenőrzés</h3>
+                <div class="strength-header">
+                    <span id="manual-strength"></span>
+                    <span id="manual-score"></span>
+                </div>
+                <div class="strength-track">
+                    <div
+                        id="manual-bar"
+                        class="comparison-bar"
+                    ></div>
+                </div>
+
+                <h4>Javítási javaslatok</h4>
+                <ul id="manual-suggestions"></ul>
+            </div>
+
+            <!-- AI-alapú ellenőrzés -->
+            <div class="comparison-panel">
+
+                <h3>🤖 AI-alapú ellenőrzés</h3>
+                <div class="strength-header">
+                    <span id="ai-strength"></span>
+                    <span id="ai-score"></span>
+                </div>
+                <div class="strength-track">
+                    <div
+                        id="ai-bar"
+                        class="comparison-bar"
+                    ></div>
+                </div>
+                <div id="ai-probabilities" hidden>
+
+                    <h4>Modellbecslések</h4>
+                    <div class="strength-header">
+                        <span>Gyenge</span>
+                        <span id="weak-value"></span>
+                    </div>
+                    <div class="strength-track">
+                        <div
+                            id="weak-bar"
+                            class="comparison-bar"
+                        ></div>
+                    </div>
+                    <div class="strength-header">
+                        <span>Közepes</span>
+                        <span id="medium-value"></span>
+                    </div>
+                    <div class="strength-track">
+                        <div
+                            id="medium-bar"
+                            class="comparison-bar"
+                        ></div>
+                    </div>
+                    <div class="strength-header">
+                        <span>Erős</span>
+                        <span id="strong-value"></span>
+                    </div>
+                    <div class="strength-track">
+                        <div
+                            id="strong-bar"
+                            class="comparison-bar"
+                        ></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Összesített eredmény -->
+        <div class="comparison-panel comparison-summary">
+            <h3>Összesített értékelés</h3>
+            <div class="strength-header">
+                <span id="final-strength"></span>
+            </div>
+            <div class="strength-track">
+                <div
+                    id="final-bar"
+                    class="comparison-bar"
+                ></div>
+            </div>
+            <p id="comparison-agreement"></p>
+            <p id="comparison-accepted"></p>
+            <p id="comparison-blacklist"></p>
+        </div>
+    </div>
+
+    <div class="security-note">
+        Az összesített értékelés mindig a két ellenőrzési módszer közül a szigorúbbat veszi alapul. Az AI eredménye nem jelent biztonsági garanciát.
+    </div>
+    <div class="security-note">
+        🔒 A vizsgált jelszavakat nem tároljuk. Teszteléshez használj kitalált jelszavakat!
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/comparison.js') }}" defer></script>
+
+{% endblock %}

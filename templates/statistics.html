@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+{% block title %}
+Statisztika - AI Password Security
+{% endblock %}
+{% block content %}
+{% set kategoriak = [
+    ("gyenge", "Gyenge", "weak"),
+    ("kozepes", "Közepes", "medium"),
+    ("eros", "Erős", "strong")
+] %}
+{% set cimkek = {
+    "gyenge": "Gyenge",
+    "kozepes": "Közepes",
+    "eros": "Erős"
+} %}
+{% set tipusok = {
+    "manualis": "Manuális ellenőrzés",
+    "ai": "AI-ellenőrzés",
+    "generalas": "Jelszógenerálás",
+    "osszehasonlitas": "Összehasonlítás"
+} %}
+
+<div class="auth-card checker-card database-card">
+    <div class="auth-heading">
+        <div class="auth-icon">📊</div>
+        <h1>Statisztika</h1>
+        <p>
+            Tekintsd át saját jelszóellenőrzési és generálási eredményeidet!
+        </p>
+
+    </div>
+
+    <!-- Összesített adatok -->
+    <div class="database-feature-grid">
+        <div class="database-feature">
+            <span>Összes naplózott művelet</span>
+            <strong>{{ statisztika.osszes }}</strong>
+        </div>
+        <div class="database-feature">
+            <span>Manuális értékelések</span>
+            <strong>{{ statisztika.manualis_darab }}</strong>
+        </div>
+        <div class="database-feature">
+            <span>AI-értékelések</span>
+            <strong>{{ statisztika.ai_darab }}</strong>
+        </div>
+        <div class="database-feature">
+            <span>Generált jelszavak</span>
+            <strong>{{ statisztika.generalt_darab }}</strong>
+        </div>
+        <div class="database-feature">
+            <span>Összehasonlítások</span>
+            <strong>
+                {{ statisztika.osszehasonlitas_darab }}
+            </strong>
+        </div>
+        <div class="database-feature">
+            <span>Egyezési arány</span>
+
+            <strong>
+                {% if statisztika.egyezesi_arany is not none %}
+                    {{ statisztika.egyezesi_arany }}%
+                {% else %}
+                    Nincs adat
+                {% endif %}
+            </strong>
+        </div>
+    </div>
+
+    <!-- Eredmények megoszlása -->
+    <div class="database-grid">
+        {% set modszerek = [
+            (
+                "Manuális eredmények",
+                statisztika.manualis,
+                statisztika.manualis_darab
+            ),
+            (
+                "AI-eredmények",
+                statisztika.ai,
+                statisztika.ai_darab
+            )
+        ] %}
+        {% for cim, eredmenyek, osszes in modszerek %}
+
+            <div class="database-panel">
+                <h3>{{ cim }}</h3>
+                {% if osszes == 0 %}
+                    <p>Még nincs rögzített eredmény.</p>
+                {% else %}
+                    {% for kulcs, nev, css in kategoriak %}
+                        {% set darab =
+                            eredmenyek.get(kulcs, 0)
+                        %}
+                        {% set szazalek =
+                            darab / osszes * 100
+                        %}
+                        <div class="database-chart-row">
+                            <div class="database-chart-header">
+                                <strong>{{ nev }}</strong>
+                                <span>
+                                    {{ darab }} db
+                                    ({{ "%.1f"|format(szazalek) }}%)
+                                </span>
+                            </div>
+                            <div class="database-chart-track">
+
+                                <div
+                                    class="database-chart-bar {{ css }}"
+                                    style="width: {{ szazalek }}%"
+                                ></div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- Algoritmusok egyezése -->
+    <div class="database-panel database-section">
+        <h2>Az algoritmusok egyezése</h2>
+        {% if statisztika.egyezesi_arany is not none %}
+
+            <div class="database-chart-header">
+                <span class="database-success">
+                    Egyező: {{ statisztika.egyezes }} db
+                </span>
+
+                <span class="database-error">
+                    Eltérő: {{ statisztika.elteres }} db
+                </span>
+            </div>
+            <div
+                class="database-chart-track"
+                style="background: #ef4444;"
+            >
+                <div
+                    class="database-chart-bar strong"
+                    style="width: {{ statisztika.egyezesi_arany }}%"
+                ></div>
+            </div>
+
+            <p>
+                A két algoritmus az érvényes
+                összehasonlítások
+                {{ statisztika.egyezesi_arany }}%-ában
+                adott azonos eredményt.
+            </p>
+        {% else %}
+            <p>
+                Még nincs sikeres összehasonlítás.
+            </p>
+        {% endif %}
+    </div>
+
+    <!-- Ellenőrzési előzmények -->
+    <div class="database-panel database-section">
+        <h2>Legutóbbi műveletek</h2>
+        {% if statisztika.utolso_ellenorzesek %}
+            <div style="overflow-x: auto;">
+                <table class="database-table" style="min-width: 500px;" >
+                    <thead>
+                        <tr>
+                            <th>Időpont (UTC)</th>
+                            <th>Típus</th>
+                            <th>Manuális</th>
+                            <th>AI</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for e in statisztika.utolso_ellenorzesek %}
+
+                            <tr>
+                                <td>
+                                    {{ e.datum.strftime(
+                                        "%Y.%m.%d. %H:%M"
+                                    ) }}
+                                </td>
+                                <td>
+                                    {{ tipusok.get(
+                                        e.ellenorzes_tipusa,
+                                        e.ellenorzes_tipusa
+                                    ) }}
+                                </td>
+                                <td>
+                                    {{ cimkek.get(
+                                        e.manualis_eredmeny,
+                                        "—"
+                                    ) }}
+                                </td>
+                                <td>
+                                    {{ cimkek.get(
+                                        e.ai_eredmeny,
+                                        "—"
+                                    ) }}
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        {% else %}
+            <p>Még nincs megjeleníthető előzmény.</p>
+        {% endif %}
+    </div>
+
+    <div class="security-note">
+        🔒 A statisztikák kizárólag az ellenőrzések eredményeit és időpontjait tartalmazzák, a jelszavakat nem.
+    </div>
+</div>
+
+{% endblock %}

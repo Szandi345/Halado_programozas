@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block title %}
+Adatbázisok - AI Password Security
+{% endblock %}
+{% block content %}
+
+<div class="auth-card checker-card database-card">
+    <div class="auth-heading">
+        <div class="auth-icon">🗄️</div>
+        <h1>Adatbázisok</h1>
+        <p>
+            Ismerd meg a jelszóellenőrző rendszer által használt adatforrásokat!
+        </p>
+    </div>
+
+    <!-- Összesített adatok -->
+    <div class="database-grid">
+        <div class="database-panel">
+
+            <h3>🛡 Tiltólista</h3>
+            {% if tiltolista.elerheto %}
+                <div class="database-number">
+                    {{ tiltolista.darabszam }}
+                </div>
+                <p>Egyedi tiltólistás bejegyzés</p>
+                <span class="database-success">
+                    ✓ Elérhető
+                </span>
+            {% else %}
+                <p class="database-error">
+                    {{ tiltolista.hiba }}
+                </p>
+            {% endif %}
+        </div>
+
+        <div class="database-panel">
+            <h3>🤖 AI tanítóadatok</h3>
+
+            {% if statisztika.elerheto %}
+                <div class="database-number">
+                    {{ statisztika.osszes_minta }}
+                </div>
+                <p>Feldolgozott tanítóminta</p>
+                <span class="database-success">
+                    ✓ Elérhető
+                </span>
+
+            {% else %}
+                <p class="database-error">
+                    {{ statisztika.hiba }}
+                </p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Tiltólista információk -->
+    <div class="database-panel database-section">
+        <h2>A tiltólista működése</h2>
+        <p>
+            A tiltólista gyakran használt és könnyen kitalálható jelszavak felismerésére szolgál.
+        </p>
+        <table class="database-table">
+            <tbody>
+                <tr>
+                    <th>Fájlalapú adatforrás</th>
+                    <td>gyakori_jelszavak.txt</td>
+                </tr>
+                <tr>
+                    <th>Adatbázis</th>
+                    <td>SQLite</td>
+                </tr>
+                <tr>
+                    <th>Adatbázistábla</th>
+                    <td>tiltott_jelszavak</td>
+                </tr>
+                <tr>
+                    <th>Hash algoritmus</th>
+                    <td>SHA-256</td>
+                </tr>
+                <tr>
+                    <th>Felhasználás</th>
+                    <td>Tiltott jelszavak felismerése</td>
+                </tr>
+            </tbody>
+        </table>
+        <p class="security-note">
+            A tiltólista minden ellenőrzési módszer esetén figyelembe vehető.
+        </p>
+    </div>
+
+    <!-- AI tanítóadatok -->
+    {% if statisztika.elerheto %}
+        <div class="database-panel database-section">
+            <h2>AI tanítóadatok megoszlása</h2>
+            <p>
+                A feldolgozott tanítóminták jelszóerősség szerinti eloszlása.
+            </p>
+            {% set kategoriak = [
+                ("Gyenge", "weak"),
+                ("Közepes", "medium"),
+                ("Erős", "strong")
+            ] %}
+            {% for nev, css in kategoriak %}
+                {% set darab =
+                    statisztika.kategoria_darab.get(nev, 0)
+                %}
+                {% set szazalek =
+                    (darab / statisztika.osszes_minta * 100)
+                    if statisztika.osszes_minta else 0
+                %}
+
+                <div class="database-chart-row">
+                    <div class="database-chart-header">
+                        <strong>{{ nev }}</strong>
+                        <span>
+                            {{ darab }} db
+                            ({{ "%.1f"|format(szazalek) }}%)
+                        </span>
+                    </div>
+
+                    <div class="database-chart-track">
+                        <div
+                            class="database-chart-bar {{ css }}"
+                            style="width: {{ szazalek }}%"
+                        ></div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Átlagos jelszóhossz -->
+        <div class="database-panel database-section">
+            <h2>Átlagos jelszóhossz kategóriánként</h2>
+            <table class="database-table">
+                <thead>
+                    <tr>
+                        <th>Kategória</th>
+                        <th>Átlagos hossz</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for nev, css in kategoriak %}
+                        <tr>
+                            <td>
+                                <span class="category-text {{ css }}">
+                                    {{ nev }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {% if nev in
+                                    statisztika.atlag_hossz_kategoriankent
+                                %}
+                                    {{
+                                        statisztika
+                                        .atlag_hossz_kategoriankent[nev]
+                                    }} karakter
+                                {% else %}
+                                    Nincs adat
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Jellemzők -->
+        <div class="database-panel database-section">
+            <h2>A tanítóadatok átlagos jellemzői</h2>
+            <p>
+                A modell a jelszavakból kinyert számszerű jellemzőket használja.
+            </p>
+            {% set jellemzok = {
+                "hossz": "Jelszóhossz",
+                "kisbetuk": "Kisbetűk száma",
+                "nagybetuk": "Nagybetűk száma",
+                "szamok": "Számjegyek száma",
+                "specialis": "Speciális karakterek",
+                "kulonbozo": "Különböző karakterek",
+                "ismetlodes": "Ismétlődő karakterek"
+            } %}
+
+            <div class="database-feature-grid">
+                {% for kulcs, nev in jellemzok.items() %}
+                    {% if kulcs in statisztika.jellemzo_atlagok %}
+                        <div class="database-feature">
+                            <span>{{ nev }}</span>
+                            <strong>
+                                {{
+                                    "%.2f"|format(
+                                        statisztika.jellemzo_atlagok[kulcs]
+                                    )
+                                }}
+                            </strong>
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Adatvédelem -->
+    <div class="security-note">
+        🔒 Ez az oldal kizárólag összesített statisztikai adatokat jelenít meg.  Felhasználói jelszavakat nem listáz.
+    </div>
+</div>
+
+{% endblock %}

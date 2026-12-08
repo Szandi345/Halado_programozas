@@ -1,11 +1,12 @@
 import re
+from import_passwords import tiltott_jelszo_e
 
 def manualis_ellenorzes(jelszo):
     pontszam = 0
     javaslatok = []
-
-    # Jelszó hosszúságának ellenőrzése
     hossz = len(jelszo)
+
+    # Jelszó hosszúsága
     if hossz >= 8:
         pontszam += 1
     if hossz >= 10:
@@ -13,75 +14,83 @@ def manualis_ellenorzes(jelszo):
     if hossz >= 12:
         pontszam += 1
     else:
-        javaslatok.append(
-            "Használj legalább 12 karaktert!"
-        )
+        javaslatok.append("Használj legalább 12 karaktert!")
 
-    # Kisbetű ellenőrzése
-    if any(karakter.islower() for karakter in jelszo):
+    # Karaktertípusok
+    if any(c.islower() for c in jelszo):
         pontszam += 1
     else:
         javaslatok.append("Használj kisbetűket!")
 
-    # Nagybetű ellenőrzése
-    if any(karakter.isupper() for karakter in jelszo):
+    if any(c.isupper() for c in jelszo):
         pontszam += 1
     else:
         javaslatok.append("Használj nagybetűket!")
 
-    # Szám ellenőrzése
-    if any(karakter.isdigit() for karakter in jelszo):
+    if any(c.isdigit() for c in jelszo):
         pontszam += 1
     else:
         javaslatok.append("Használj számokat!")
 
-    # Speciális karakter ellenőrzése
-    if any(
-        not karakter.isalnum() and not karakter.isspace()
-        for karakter in jelszo
-    ):
+    if any(not c.isalnum() and not c.isspace() for c in jelszo):
         pontszam += 1
     else:
         javaslatok.append("Használj speciális karaktereket!")
 
-    # Ismétlődő karakterek ellenőrzése
+    # Ismétlődő karakterek
     if re.search(r"(.)\1{3,}", jelszo):
         pontszam -= 2
         javaslatok.append(
             "Kerüld az ismétlődő karaktereket!"
         )
 
-    # Könnyen kitalálható karaktersorozatok
-    gyakori_mintak = ["1234","4321","abcd","qwerty","asdf","password","jelszo","jelszó"
+    # Gyakori minták
+    gyakori_mintak = [
+        "1234", "4321", "abcd", "qwerty",
+        "asdf", "password", "jelszo", "jelszó"
     ]
 
-    if any(minta in jelszo.lower()for minta in gyakori_mintak):
+    if any(minta in jelszo.lower() for minta in gyakori_mintak):
         pontszam -= 2
         javaslatok.append(
             "Kerüld a könnyen kitalálható karaktersorozatokat!"
         )
 
-    # Pontszám korlátozása
+    # Tiltólista ellenőrzése
+    tiltott = tiltott_jelszo_e(jelszo)
+
+    if tiltott:
+        pontszam = 0
+        javaslatok.insert(
+            0,
+            "A megadott jelszó szerepel a tiltólistán!"
+        )
+
     pontszam = max(0, min(pontszam, 7))
 
-    # Jelszó kategorizálása
-    if hossz < 8:
+    # Kategorizálás
+    if tiltott or hossz < 8 or pontszam <= 3:
         erosseg = "Gyenge"
-    elif pontszam <= 3:
-        erosseg = "Gyenge"
-    elif pontszam <= 5:
-         erosseg = "Közepes"
+        cimke = "gyenge"
+        szint = 0
+
+    elif pontszam <= 5 or hossz < 12:
+        erosseg = "Közepes"
+        cimke = "kozepes"
+        szint = 1
+
     else:
         erosseg = "Erős"
+        cimke = "eros"
+        szint = 2
 
-    # Százalékos érték kiszámítása
-    szazalek = round(pontszam / 7 * 100)
-
-    # Eredmény visszaadása
     return {
         "pontszam": pontszam,
         "max_pontszam": 7,
         "erosseg": erosseg,
-        "szazalek": szazalek,
+        "cimke": cimke,
+        "szint": szint,
+        "tiltott": tiltott,
+        "szazalek": round(pontszam / 7 * 100),
         "javaslatok": javaslatok
     }

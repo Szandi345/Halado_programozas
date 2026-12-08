@@ -12,6 +12,7 @@ Főoldal - AI Password Security
             </div>
         {% endfor %}
     {% endwith %}
+
     <section class="dashboard-hero">
         <span class="hero-label">
             AI PASSWORD SECURITY SYSTEM
@@ -21,53 +22,66 @@ Főoldal - AI Password Security
             {{ current_user.email }}
         </p>
         <p>
-            Alkalmazásunk segítségével ellenőrizheted jelszavaid biztonságát manuális és mesterséges intelligencián alapuló módszerekkel, valamint erős jelszavakat generálhatsz.
+            Alkalmazásunk segítségével ellenőrizheted jelszavaid erősségét manuális és mesterséges intelligencián alapuló módszerekkel, valamint erős jelszavakat generálhatsz.
         </p>
+
     </section>
     <h2 class="section-title">Elérhető funkciók</h2>
     <div class="feature-grid">
-        <a href="{{ url_for('manual_check_page') }}" class="feature-card feature-link">
+        <a href="{{ url_for('manual_check_page') }}"
+           class="feature-card feature-link">
             <div class="feature-icon">🛡</div>
             <h3>Manuális ellenőrzés</h3>
             <p>
                 Jelszavak értékelése hosszúság, karakterösszetétel és gyakori minták alapján.
             </p>
         </a>
-        <article class="feature-card">
+
+        <a href="{{ url_for('ai_check_page') }}"
+           class="feature-card feature-link">
             <div class="feature-icon">🧠</div>
             <h3>AI-alapú ellenőrzés</h3>
             <p>
-                Jelszavak biztonságának vizsgálata gépi tanulási modell segítségével.
+                Jelszavak erősségének vizsgálata gépi tanulási modell segítségével.
             </p>
-        </article>
-        <a href="{{ url_for('password_generator_page') }}" class="feature-card feature-link">
+        </a>
+
+        <a href="{{ url_for('password_generator_page') }}"
+           class="feature-card feature-link">
             <div class="feature-icon">🔑</div>
             <h3>Jelszógenerátor</h3>
             <p>
                 Erős és véletlenszerű jelszavak létrehozása biztonságos algoritmussal.
             </p>
         </a>
-        <article class="feature-card">
+
+        <a href="{{ url_for('comparison_routes.comparison_page') }}"
+           class="feature-card feature-link">
             <div class="feature-icon">⚖</div>
             <h3>Összehasonlítás</h3>
             <p>
                 A manuális és az AI-alapú ellenőrzési eredmények összevetése.
             </p>
-        </article>
-        <article class="feature-card">
+
+        </a>
+
+        <a href="{{ url_for('database_routes.databases_page') }}"
+           class="feature-card feature-link">
             <div class="feature-icon">🗄</div>
             <h3>Adatbázisok</h3>
             <p>
-                A tiltott jelszavakhoz tartozó adatok és az AI tanítóadatainak megtekintése.
+                A tiltólista és az AI tanítóadatainak statisztikai megtekintése.
             </p>
-        </article>
-        <article class="feature-card">
+        </a>
+
+        <a href="{{ url_for('statistics_routes.statistics_page') }}"
+           class="feature-card feature-link">
             <div class="feature-icon">📊</div>
             <h3>Statisztika</h3>
             <p>
-                A jelszóellenőrzések eredményeinek statisztikai és grafikus megjelenítése.
+                Saját jelszóellenőrzéseid eredményeinek statisztikai és grafikus megjelenítése.
             </p>
-        </article>
+        </a>
     </div>
 </div>
 {% endblock %}

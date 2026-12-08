@@ -3,12 +3,14 @@
 Regisztráció - AI Password Security
 {% endblock %}
 {% block content %}
+
 <div class="auth-card">
     <div class="auth-heading">
         <div class="auth-icon">🛡</div>
         <h1>Fiók létrehozása</h1>
         <p>A biztonság egy erős jelszóval kezdődik.</p>
     </div>
+
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% for category, message in messages %}
             <div class="alert alert-{{ category }}">
@@ -16,46 +18,46 @@ Regisztráció - AI Password Security
             </div>
         {% endfor %}
     {% endwith %}
-
     <form method="POST">
         {{ form.hidden_tag() }}
         <div class="form-group">
-            {{ form.email.label }}
 
+            {{ form.email.label }}
             {{ form.email(
                 class="form-input",
                 placeholder="pelda@email.hu",
                 autocomplete="email"
             ) }}
-
             {% for error in form.email.errors %}
                 <p class="field-error">{{ error }}</p>
             {% endfor %}
         </div>
         <div class="form-group">
             {{ form.jelszo.label }}
-
             <div class="password-input-wrapper">
+
                 {{ form.jelszo(
                     class="form-input",
-                    placeholder="Add meg a jelszavad",
-                    autocomplete="new-password"
+                    placeholder="Legalább 12 karakter",
+                    autocomplete="new-password",
+                    minlength=12,
+                    maxlength=128
                 ) }}
 
                 <button type="button" id="toggle-password" class="password-toggle">
                     Mutat
                 </button>
             </div>
-
+            <p class="input-hint">
+                A jelszó legalább 12 karakter hosszú legyen.
+            </p>
             {% for error in form.jelszo.errors %}
                 <p class="field-error">{{ error }}</p>
             {% endfor %}
-
             <button type="button" id="generate-password" class="btn-generate">
                 Erős jelszó generálása
             </button>
-
-            <p id="generator-message" hidden></p>
+            <p id="generator-message" aria-live="polite" hidden></p>
         </div>
 
         <!-- Ellenőrzési módszerek -->
@@ -66,24 +68,30 @@ Regisztráció - AI Password Security
                     {{ form.manualis(class="method-checkbox") }}
                     <span>
                         <strong>Manuális ellenőrzés</strong>
-                        <small>Szabályalapú jelszóértékelés</small>
+                        <small>
+                            Szabályalapú jelszóértékelés
+                        </small>
                     </span>
                 </label>
                 <label class="method-option">
+
                     {{ form.ai(class="method-checkbox") }}
                     <span>
                         <strong>AI-alapú ellenőrzés</strong>
-                        <small>Random Forest modellalapú értékelés</small>
+                        <small>
+                            Random Forest modellalapú értékelés
+                        </small>
                     </span>
                 </label>
             </div>
+
             <p id="method-error" class="field-error" hidden>
                 Válassz legalább egy ellenőrzési módszert!
             </p>
         </div>
-        
-        <!-- ÚJ: Jelszóerősség-jelző -->
-        <div class="password-strength" id="password-strength" hidden>
+
+        <!-- Jelszóerősség-jelző -->
+        <div class="password-strength" id="password-strength" aria-live="polite" hidden>
             <div class="strength-header">
                 <span id="strength-text"></span>
                 <span id="strength-score"></span>
@@ -91,23 +99,25 @@ Regisztráció - AI Password Security
             <div class="strength-track">
                 <div id="strength-bar"></div>
             </div>
+            <p id="register-manual-result"></p>
+            <p id="register-ai-result"></p>
             <ul id="password-suggestions"></ul>
         </div>
+
         {{ form.submit(class="btn btn-primary") }}
     </form>
     <div class="auth-footer">
+
         <p>
             Már van fiókod?
-            <a href="{{ url_for('auth.login') }}">Bejelentkezés</a>
+
+            <a href="{{ url_for('auth.login') }}">
+                Bejelentkezés
+            </a>
         </p>
     </div>
 </div>
 
-<!-- ÚJ: JavaScript csatolása -->
-<script src="{{ url_for('static', filename='js/password_check.js') }}"
-        defer></script>
-
-<script src="{{ url_for('static', filename='js/ai_check.js') }}"
-        defer></script>
+<script src="{{ url_for('static', filename='js/password_check.js') }}"defer></script>
 
 {% endblock %}
